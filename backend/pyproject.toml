@@ -1,0 +1,54 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Календарь звонков — backend"
+requires-python = ">=3.12"
+dependencies = [
+    "alembic>=1.14,<2",
+    "asyncpg>=0.30,<0.31",
+    "fastapi>=0.115,<1",
+    "pydantic-settings>=2.6,<3",
+    "sqlalchemy[asyncio]>=2.0.36,<3",
+    "uvicorn[standard]>=0.32,<1",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8,<1",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "alembic"]
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle: ошибки и предупреждения
+    "W",
+    "F",     # pyflakes
+    "I",     # isort: порядок импортов
+    "N",     # pep8-naming
+    "UP",    # pyupgrade: современный синтаксис
+    "B",     # bugbear: вероятные баги
+    "C4",    # flake8-comprehensions
+    "SIM",   # flake8-simplify
+    "ASYNC", # ловушки async-кода
+    "RUF",   # собственные правила ruff
+    "PL",    # pylint-подмножество
+    "ANN",   # обязательные аннотации типов
+]
+ignore = [
+    "PLR0913", # много аргументов у обработчиков FastAPI — нормально
+]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI: вызовы в значениях по умолчанию — каноничный способ объявления зависимостей
+extend-immutable-calls = [
+    "fastapi.Cookie",
+    "fastapi.Depends",
+    "fastapi.Header",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
