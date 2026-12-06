@@ -58,12 +58,19 @@ docs: описать git workflow в docs/agents/git-workflow.md
 ## Worktrees
 
 - Create worktrees inside the repository under `.worktrees/`. This directory is git-ignored.
-- Use a separate worktree for parallel tasks, for example when the current checkout has uncommitted changes or is busy with another task.
-- After your PR is merged, check its state with:
+- Create a separate worktree whenever the current checkout is dirty or busy with another task. Otherwise, work in the current checkout.
+- After your PR is opened, check its state with:
 
   ```
   gh pr view <number> --json state,mergedAt
   ```
 
-- Once the PR is merged, remove the worktree and delete the local branch that belonged to it.
-- Pass `--force` to remove a worktree with unsaved changes only after the user has explicitly confirmed it.
+- Only if `state` is `MERGED`, remove the worktree and delete the local branch that belonged to it:
+
+  ```
+  git worktree remove .worktrees/<name>
+  git branch -d <branch>
+  ```
+
+  If `state` is not `MERGED`, leave the worktree and branch in place.
+- Remove a worktree with unsaved changes (`git worktree remove --force`) only after the user has explicitly confirmed it.
