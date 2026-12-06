@@ -13,6 +13,9 @@ frontend/dist/
 .env
 backend/.env
 
+# Git worktrees
+.worktrees/
+
 # Редакторы и ОС
 .idea/
 .vscode/
