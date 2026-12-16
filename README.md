@@ -1,4 +1,4 @@
-# Календарь звонков
+# Календарь встреч
 
 
 [![hexlet-check](https://github.com/rikkkx/ai-for-developers-project-386/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/rikkkx/ai-for-developers-project-386/actions)

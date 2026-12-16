@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "0.1.0"
-description = "Календарь звонков — backend"
+description = "Календарь встреч — backend"
 requires-python = ">=3.12"
 dependencies = [
     "alembic>=1.14,<2",
