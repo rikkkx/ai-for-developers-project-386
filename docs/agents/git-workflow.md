@@ -31,6 +31,23 @@ fix/null-pointer-on-empty-cart
 docs/3/git-workflow-documentation
 ```
 
+## Docs from design sessions
+
+Design sessions (interviews that sharpen an idea before a task exists) may edit
+`GLOSSARY.md` and `docs/adr/`. No task branch is created for the session itself.
+
+- Let doc changes accumulate in the working tree during the session.
+- Land them at the end of the session, one of two ways:
+  - Default: one small `docs/...` branch with a single PR to `main`, before the
+    feature branch is created. The feature branch then starts from updated `main`.
+  - Exception: if a document (typically an ADR) directly justifies the design of
+    the upcoming feature, put its commit at the start of the feature branch and
+    include it in the feature's PR.
+- The spec and the tickets live in the issue tracker, not in the repository.
+  They never need a branch.
+- If the working tree is busy with another task, put the doc changes in a
+  worktree instead.
+
 ## Commits
 
 - Use Conventional Commits: `feat:`, `fix:`, `docs:`, and so on, with an optional scope such as `feat(api): ...`.
