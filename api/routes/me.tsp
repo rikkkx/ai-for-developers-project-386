@@ -8,11 +8,11 @@ interface Me {
   @operationId("getMe")
   @get
   @useAuth(SessionCookie)
-  getMe(): CurrentUser | NoSession;
+  getMe(): MeOk | NoSession;
 }
 
 @doc("Текущий Пользователь")
-model CurrentUser {
+model MeOk {
   @statusCode _: 200;
   @body body: User;
 }

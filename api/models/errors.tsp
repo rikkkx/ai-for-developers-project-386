@@ -7,7 +7,7 @@ model Error {
 }
 
 model ValidationErrorItem {
-  loc: (string | int32)[];
+  loc: (string | integer)[];
   msg: string;
   type: string;
 }
