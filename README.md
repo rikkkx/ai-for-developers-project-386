@@ -47,6 +47,19 @@ cd frontend && npm install && npm run dev
 
 Линтеры: `cd backend && uv run ruff check app alembic`, `cd frontend && npm run lint`.
 
+Версии инструментов (node 22, python 3.12, uv, pnpm) закреплены через [mise](https://mise.jdx.dev/): у каждой папки (`api`, `frontend`, `backend`) свой `mise.toml`, корневой делегирует задачи в них:
+
+```bash
+mise run install   # зависимости во всех папках
+mise run build     # api и frontend
+mise run lint      # frontend и backend
+mise run check     # проверка api и линтеры
+mise run start     # весь сервис сразу: http://localhost:8000
+mise run api:check # задача одной папки
+```
+
+Контракт API описан на TypeSpec в `api/`; `api/tsp-output/schema/openapi.yaml` генерируется (`mise run api:build`) и коммитится.
+
 ---
 
 <details>
