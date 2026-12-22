@@ -1,0 +1,10 @@
+[tools]
+python = "3.12"
+uv = "latest"
+
+[tasks.install]
+run = "uv sync"
+
+[tasks.lint]
+depends = ["install"]
+run = "uv run ruff check app alembic"

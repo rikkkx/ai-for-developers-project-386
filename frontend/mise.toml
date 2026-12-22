@@ -1,0 +1,13 @@
+[tools]
+node = "22"
+
+[tasks.install]
+run = "npm ci"
+
+[tasks.build]
+depends = ["install"]
+run = "npm run build"
+
+[tasks.lint]
+depends = ["install"]
+run = "npm run lint"

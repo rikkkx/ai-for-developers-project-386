@@ -1,0 +1,51 @@
+[tasks."api:install"]
+dir = "api"
+run = "mise run install"
+
+[tasks."api:build"]
+dir = "api"
+run = "mise run build"
+
+[tasks."api:check"]
+dir = "api"
+run = "mise run check"
+
+[tasks."frontend:install"]
+dir = "frontend"
+run = "mise run install"
+
+[tasks."frontend:build"]
+dir = "frontend"
+run = "mise run build"
+
+[tasks."frontend:lint"]
+dir = "frontend"
+run = "mise run lint"
+
+[tasks."backend:install"]
+dir = "backend"
+run = "mise run install"
+
+[tasks."backend:lint"]
+dir = "backend"
+run = "mise run lint"
+
+[tasks.install]
+description = "Установить зависимости во всех папках"
+depends = ["api:install", "frontend:install", "backend:install"]
+
+[tasks.build]
+description = "Собрать api и frontend"
+depends = ["api:build", "frontend:build"]
+
+[tasks.lint]
+description = "Линтеры frontend и backend"
+depends = ["frontend:lint", "backend:lint"]
+
+[tasks.check]
+description = "Проверки api и линтеры"
+depends = ["api:check", "lint"]
+
+[tasks.start]
+description = "Запустить весь сервис (db, backend, frontend) через docker compose"
+run = "[ -f .env ] || cp .env.example .env; docker compose up --build"
