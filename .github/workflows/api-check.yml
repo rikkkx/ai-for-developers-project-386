@@ -1,0 +1,27 @@
+name: api-check
+
+on:
+  push:
+    paths:
+      - 'api/**'
+      - '**/mise.toml'
+      - '.github/workflows/api-check.yml'
+  pull_request:
+    paths:
+      - 'api/**'
+      - '**/mise.toml'
+      - '.github/workflows/api-check.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: jdx/mise-action@v2
+        with:
+          working_directory: api
+
+      - name: Проверить, что спецификация актуальна
+        working-directory: api
+        run: mise run check

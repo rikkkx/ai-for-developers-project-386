@@ -1,0 +1,15 @@
+[tools]
+node = "22"
+pnpm = "10"
+
+[tasks.install]
+run = "pnpm install --frozen-lockfile"
+
+[tasks.build]
+depends = ["install"]
+run = "pnpm exec tsp compile . --warn-as-error"
+
+[tasks.check]
+description = "Компилирует TypeSpec и проверяет, что закоммиченная спецификация актуальна"
+depends = ["build"]
+run = "git diff --exit-code -- tsp-output && test -z \"$(git ls-files --others --exclude-standard -- tsp-output)\""
