@@ -1,0 +1,8 @@
+.git
+.worktrees
+**/node_modules
+**/dist
+backend
+api/node_modules
+frontend/src/gen
+frontend/kubb-lock.json

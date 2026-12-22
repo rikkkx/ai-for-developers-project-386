@@ -1,13 +1,19 @@
 [tools]
 node = "22"
+pnpm = "10"
 
 [tasks.install]
-run = "npm ci"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.gen]
+description = "Генерирует API-клиент (Kubb) из OpenAPI-схемы, собранной в api/"
+depends = ["install"]
+run = "pnpm exec kubb generate --force"
 
 [tasks.build]
-depends = ["install"]
-run = "npm run build"
+depends = ["gen"]
+run = "pnpm exec tsc -b && pnpm exec vite build"
 
 [tasks.lint]
-depends = ["install"]
-run = "npm run lint"
+depends = ["gen"]
+run = "pnpm exec eslint ."

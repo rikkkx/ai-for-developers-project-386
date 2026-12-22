@@ -1,19 +1,25 @@
 # --- Сборка статики ---
 FROM node:22-alpine AS build
 
+RUN corepack enable
+
 WORKDIR /app
 
-COPY package.json package-lock.json ./
-RUN npm ci
+COPY api/tsp-output/schema api/tsp-output/schema
 
-COPY . .
-RUN npm run build
+WORKDIR /app/frontend
+
+COPY frontend/package.json frontend/pnpm-lock.yaml ./
+RUN pnpm install --frozen-lockfile
+
+COPY frontend/ ./
+RUN pnpm exec kubb generate --force && pnpm exec tsc -b && pnpm exec vite build
 
 
 # --- Раздача статики и прокси на backend ---
 FROM nginx:1.27-alpine
 
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-COPY --from=build /app/dist /usr/share/nginx/html
+COPY frontend/nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build /app/frontend/dist /usr/share/nginx/html
 
 EXPOSE 80

@@ -14,6 +14,10 @@ run = "mise run check"
 dir = "frontend"
 run = "mise run install"
 
+[tasks."frontend:gen"]
+dir = "frontend"
+run = "mise run gen"
+
 [tasks."frontend:build"]
 dir = "frontend"
 run = "mise run build"
@@ -33,6 +37,10 @@ run = "mise run lint"
 [tasks.install]
 description = "Установить зависимости во всех папках"
 depends = ["api:install", "frontend:install", "backend:install"]
+
+[tasks.gen]
+description = "Собрать OpenAPI-схему и сгенерировать API-клиент для frontend"
+depends = ["api:build", "frontend:gen"]
 
 [tasks.build]
 description = "Собрать api и frontend"
