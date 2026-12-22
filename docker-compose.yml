@@ -24,7 +24,9 @@ services:
         condition: service_healthy
 
   frontend:
-    build: ./frontend
+    build:
+      context: . # нужен api/tsp-output для генерации клиента
+      dockerfile: frontend/Dockerfile
     ports:
       - "8000:80" # точка входа: http://localhost:8000
     depends_on:
